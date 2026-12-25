@@ -1,5 +1,6 @@
 import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge"
+import { twMerge } from "tailwind-merge";
+import { baseURL } from "@/services/baseURL";
 
 export function cn(...inputs) {
   return twMerge(clsx(inputs));
@@ -15,18 +16,18 @@ export const formatDate = (dateString) => {
 };
 
 export const handleShare = (article) => {
+  const shareUrl = `${baseURL}/share/article/${article._id}`;
+
   if (navigator.share) {
     navigator
       .share({
         title: article.title,
         text: article.content.substring(0, 100) + "...",
-        url: "https://charisplace.com" + "/articles/" + article._id,
+        url: shareUrl,
       })
       .catch(() => {});
   } else {
-    navigator.clipboard.writeText(
-      "https://charisplace.com" + "/articles/" + article._id
-    );
+    navigator.clipboard.writeText(shareUrl);
     alert("Link copied to clipboard!");
   }
 };
