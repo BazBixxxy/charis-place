@@ -87,13 +87,14 @@ export default function Navbar() {
           </div>
 
           {/* Mobile menu button */}
-          <div className="xl:hidden flex items-center gap-3">
+          <div className="xl:hidden flex items-center gap-5">
             <AnimatedThemeToggler />
             <Button
               onClick={toggleMenu}
               size="icon"
               aria-expanded="false"
               variant="ghost"
+              className="hidden"
             >
               <span className="sr-only">Open main menu</span>
               {isOpen ? (

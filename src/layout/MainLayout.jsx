@@ -6,6 +6,7 @@ import Footer from "@/components/footer";
 import LoadingSpinner from "@/components/loading-spinner";
 import { cn } from "@/lib/utils";
 import { useLocation } from "react-router-dom";
+import Tabs from "@/components/Tabs";
 
 const MainLayout = () => {
   const { pathname } = useLocation();
@@ -19,6 +20,7 @@ const MainLayout = () => {
           <Outlet />
         </Suspense>
       </div>
+      <Tabs />
       <Footer />
     </>
   );
